@@ -1,6 +1,4 @@
 package com.example.notesapp.Screen
-
-import android.R.id
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -14,7 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
+
 import androidx.compose.material.icons.filled.Done
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -31,7 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
+
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
@@ -48,7 +46,7 @@ fun InsertNoteScreen(navHostController: NavHostController, noteId: String){
 
    val title = remember { mutableStateOf("") }
    val description = remember { mutableStateOf("") }
-   val isUpdating = noteId.isNotEmpty()
+
 
    val db = FirebaseFirestore.getInstance()
    val notesDBRef = db.collection("notes")
