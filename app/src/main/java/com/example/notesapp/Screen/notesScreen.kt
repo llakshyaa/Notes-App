@@ -65,6 +65,7 @@ fun NoteScreen(navHostController: NavHostController) {
         modifier = Modifier
             .fillMaxSize()
             .background(colorBlack)
+            .statusBarsPadding()
     ) {
         Column(
             modifier = Modifier
@@ -103,7 +104,7 @@ fun NoteScreen(navHostController: NavHostController) {
             },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(16.dp),
+                .padding(50.dp),
             containerColor = colorRed
         ) {
             Icon(
@@ -128,50 +129,59 @@ fun ListItems(notes: Notes, notesDBRef: CollectionReference,navHostController: N
             .clip(shape = RoundedCornerShape(20.dp))
             .background(colorGrey)
     ) {
-        Icon(
-            imageVector = Icons.Default.MoreVert,
-            contentDescription = "More Options",
-            tint = Color.White,
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(12.dp)
-                .clickable {
-                    expanded = true
-                }
-        )
 
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false },
-            offset = DpOffset(-40.dp, 0.dp),
-            properties = PopupProperties(clippingEnabled = true),
-            modifier = Modifier.background(color = Color.White)
-        ) {
-            DropdownMenuItem(
-                text = { Text("Update", style = TextStyle(color = colorGrey)) },
-                onClick = {
-                    expanded = false
-                    navHostController.navigate("insert_notes/${notes.id}")
-                }
-            )
-            DropdownMenuItem(
-                text = { Text("Delete", style = TextStyle(color = colorGrey)) },
-                onClick = {
-                    expanded = false
-                    showDeleteDialog = true // Show AlertDialog
-                }
-            )
-        }
 
         Column(
             modifier = Modifier
-                .padding(top = 36.dp, start = 20.dp, end = 20.dp, bottom = 20.dp)
+                .padding(top = 15.dp, start = 20.dp, end = 10.dp, bottom = 20.dp)
         ) {
-            Text(
-                text = notes.title,
-                style = TextStyle(fontSize = 20.sp, color = Color.White),
-                fontWeight = FontWeight.Bold
-            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp, end = 8.dp),
+                verticalAlignment = Alignment.Top
+            ) {
+                Text(
+                    text = notes.title,
+                    style = TextStyle(fontSize = 20.sp, color = Color.White),
+                    fontWeight = FontWeight.Bold
+                )
+
+                Spacer(modifier = Modifier.weight(1f))
+
+                Box { // Wrap icon in a Box
+                    Icon(
+                        imageVector = Icons.Default.MoreVert,
+                        contentDescription = "More Options",
+                        tint = Color.White,
+                        modifier = Modifier.clickable { expanded = true }
+                    )
+
+                    DropdownMenu(
+                        expanded = expanded,
+                        onDismissRequest = { expanded = false },
+                        modifier = Modifier.background(Color.White)
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text("Update", color = colorGrey) },
+                            onClick = {
+                                expanded = false
+                                navHostController.navigate("insert_notes/${notes.id}")
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Delete", color = colorGrey) },
+                            onClick = {
+                                expanded = false
+                                showDeleteDialog = true
+                            }
+                        )
+                    }
+                }
+            }
+
+
+
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = notes.description,

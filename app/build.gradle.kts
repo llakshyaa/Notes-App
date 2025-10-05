@@ -58,6 +58,11 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+    implementation("androidx.compose.foundation:foundation")
+    implementation("androidx.compose.foundation:foundation-layout")
 
     implementation("androidx.navigation:navigation-compose:2.9.1")
+    implementation("androidx.compose.runtime:runtime")
+    implementation("androidx.compose.material:material-icons-extended") // for Icons.Default.Done
+
 }
