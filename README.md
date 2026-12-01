@@ -41,13 +41,17 @@ A simple and user-friendly Android Notes Application built using Kotlin and Jetp
 
 
 
+## 📥 Download APK
+
+[⬇️ Download Notes App v1.0.0](https://github.com/llakshyaa/Notes-App/releases/download/v1.0.0/app-debug.apk)
+
 ## 🚀 Installation
 
-1. Download the APK from GitHub Releases.
-2. Install it on your Android device.
-3. Create an account or log in.
-4. Start managing your notes.
-
+1. Download the APK using the link above.
+2. Open the downloaded APK on your Android device.
+3. Allow installation from this source if Android asks.
+4. Install the app.
+5. Create an account or log in and start managing your notes.
 ## 👨‍💻 Developer
 
 **Lakshya Kumar Gupta**
